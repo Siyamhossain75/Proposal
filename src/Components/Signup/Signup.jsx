@@ -55,10 +55,9 @@ if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
   throw new Error('Missing VITE_FIREBASE_* environment variables.');
 }
 
-const firebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
-export const auth = getAuth(firebaseApp);
-export const db = getFirestore(firebaseApp);
-export const appId = typeof __app_id !== 'undefined' ? __app_id : 'ngc-stranger-chat';
+const firebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
 
 if (hasFirebaseConfig) {
   try {
